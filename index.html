@@ -2248,6 +2248,110 @@
       transition: background 0.25s ease, transform 0.2s var(--ease-couture);
     }
 
+    .checkout-whatsapp-btn.is-mp {
+      background: #009ee3;
+    }
+
+    .checkout-whatsapp-btn.is-mp:hover {
+      background: #0081b9;
+    }
+
+    .checkout-whatsapp-btn.is-mp svg {
+      display: none;
+    }
+
+    .checkout-whatsapp-btn:disabled {
+      opacity: 0.7;
+      cursor: progress;
+    }
+
+    .mp-spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #ffffff;
+      animation: mpSpin 0.8s linear infinite;
+    }
+
+    @keyframes mpSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .pay-result {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(30, 22, 18, 0.5);
+      backdrop-filter: blur(6px);
+    }
+
+    .pay-result[hidden] {
+      display: none;
+    }
+
+    .pay-result-card {
+      background: #ffffff;
+      width: min(440px, 94vw);
+      border-radius: 24px;
+      padding: 40px 32px 32px;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(30, 22, 18, 0.25);
+    }
+
+    .pay-result-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      color: #ffffff;
+      background: var(--gold-accent);
+    }
+
+    .pay-result-icon.is-pending { background: var(--jacaranda, #7b6888); }
+    .pay-result-icon.is-failure { background: #a23b2c; }
+
+    .pay-result-card h3 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--espresso-deep);
+      margin-bottom: 10px;
+    }
+
+    .pay-result-card p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+
+    .pay-result-ref {
+      margin-top: 12px;
+      font-size: 10.5px !important;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted) !important;
+    }
+
+    .pay-result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .pay-result-actions .cta-btn,
+    .pay-result-actions .cta-btn-secondary {
+      justify-content: center;
+      width: 100%;
+    }
+
     .checkout-whatsapp-btn svg {
       color: #5fd38a;
     }
@@ -3477,8 +3581,8 @@
               <span><strong>Transferencia</strong><small>15% OFF · Argentina</small></span>
             </label>
             <label class="pay-option">
-              <input type="radio" name="pago" value="cuotas" />
-              <span><strong>Tarjeta en cuotas</strong><small>3 y 6 sin interés · Argentina</small></span>
+              <input type="radio" name="pago" value="mercadopago" />
+              <span><strong>Mercado Pago</strong><small>Tarjeta en cuotas, débito o dinero en cuenta · pagás online</small></span>
             </label>
             <label class="pay-option">
               <input type="radio" name="pago" value="exterior" />
@@ -3518,11 +3622,25 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.460 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.78 9.78 0 0 1-1.5-5.22c0-5.41 4.4-9.82 9.82-9.82 2.62 0 5.08 1.02 6.93 2.88a9.75 9.75 0 0 1 2.87 6.94c0 5.41-4.410 9.82-9.810 9.82zm8.35-18.17A11.73 11.73 0 0 0 12.04 0C5.54 0 .25 5.29.25 11.79c0 2.08.54 4.11 1.58 5.9L.15 24l6.46-1.69a11.77 11.77 0 0 0 5.63 1.43h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.45-8.34z"/>
         </svg>
-        <span>Enviar pedido por WhatsApp</span>
+        <span id="checkoutBtnLabel">Enviar pedido por WhatsApp</span>
       </button>
-      <p class="checkout-note">Se abre WhatsApp con tu pedido listo. Ahí confirmamos stock, envío y pago, sin compromiso.</p>
+      <p class="checkout-note" id="checkoutNote">Se abre WhatsApp con tu pedido listo. Ahí confirmamos stock, envío y pago, sin compromiso.</p>
     </div>
   </aside>
+
+  <!-- ==================== RESULTADO DEL PAGO CON MERCADO PAGO ==================== -->
+  <div class="pay-result" id="payResult" role="alertdialog" aria-modal="true" aria-labelledby="payResultTitle" aria-describedby="payResultText" hidden>
+    <div class="pay-result-card">
+      <div class="pay-result-icon" id="payResultIcon" aria-hidden="true">✓</div>
+      <h3 id="payResultTitle">¡Gracias por tu compra!</h3>
+      <p id="payResultText"></p>
+      <p class="pay-result-ref" id="payResultRef"></p>
+      <div class="pay-result-actions">
+        <button class="cta-btn" id="payResultClose" type="button">Volver a la tienda</button>
+        <button class="cta-btn-secondary" id="payResultWhatsapp" type="button">Escribir por WhatsApp</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== QUICKVIEW PRODUCT DETAIL MODAL ==================== -->
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
@@ -3777,6 +3895,7 @@
     const SITE_CONFIG = window.LEGADO_CONFIG || {};
     const WHATSAPP_NUMBER = SITE_CONFIG.whatsapp || '5493874121739';
     const ORDERS_ENDPOINT = SITE_CONFIG.pedidosUrl || '';
+    const MP_ENDPOINT = SITE_CONFIG.mercadoPagoUrl || '';
     const AUTOPLAY_MS = 5200;
     const SLIDE_LOCK_MS = 650;
 
@@ -4270,12 +4389,16 @@
     const orderName = $('orderName');
     const orderDestino = $('orderDestino');
     const orderNota = $('orderNota');
+    const checkoutBtnLabel = $('checkoutBtnLabel');
+    const checkoutNote = $('checkoutNote');
+    const NOTE_WHATSAPP = checkoutNote.textContent;
 
     const CART_KEY = 'legado-salta-cart';
     const CUSTOMER_KEY = 'legado-salta-cliente';
     const TRANSFER_DISCOUNT = 0.15;
     const PAY_LABELS = {
       transferencia: 'Transferencia bancaria (15% OFF)',
+      mercadopago: 'Mercado Pago (pago online)',
       cuotas: 'Tarjeta en cuotas sin interés',
       exterior: 'Pago desde el exterior (a coordinar)'
     };
@@ -4436,6 +4559,18 @@
       drawerDiscountVal.textContent = '−' + formatARS(discount);
       drawerShippingVal.textContent = pay === 'exterior' ? 'A cotizar según destino' : 'Sin cargo en Argentina';
       drawerTotalVal.textContent = formatARS(total);
+      updateCheckoutButton(pay);
+    }
+
+    // El botón cambia según la forma de pago: Mercado Pago cobra online, el resto sigue por WhatsApp
+    function updateCheckoutButton(pay) {
+      if (checkoutWhatsappBtn.disabled) return;
+      const online = pay === 'mercadopago' && MP_ENDPOINT;
+      checkoutWhatsappBtn.classList.toggle('is-mp', !!online);
+      checkoutBtnLabel.textContent = online ? 'Pagar con Mercado Pago' : 'Enviar pedido por WhatsApp';
+      checkoutNote.textContent = online
+        ? 'Te llevamos a Mercado Pago para pagar seguro. Al terminar volvés a la tienda.'
+        : NOTE_WHATSAPP;
     }
 
     function renderCart() {
@@ -4543,9 +4678,126 @@
       saveCustomer();
       const code = orderCode();
       recordOrder(code);
+      if (selectedPay() === 'mercadopago' && MP_ENDPOINT) {
+        payWithMercadoPago(code);
+        return;
+      }
       openWhatsApp(buildOrderMessage(code));
       showToast('Te abrimos WhatsApp con tu pedido listo para enviar');
     });
+
+    // ==================== MERCADO PAGO ====================
+    const MP_PENDING_KEY = 'legado-salta-mp-pendiente';
+
+    function setPayLoading(loading) {
+      checkoutWhatsappBtn.disabled = loading;
+      if (loading) {
+        checkoutBtnLabel.textContent = 'Conectando con Mercado Pago…';
+        checkoutBtnLabel.insertAdjacentHTML('beforebegin', '<span class="mp-spinner" aria-hidden="true"></span>');
+      } else {
+        checkoutWhatsappBtn.querySelectorAll('.mp-spinner').forEach((el) => el.remove());
+        updateCheckoutButton(selectedPay());
+      }
+    }
+
+    async function payWithMercadoPago(code) {
+      setPayLoading(true);
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        const res = await fetch(MP_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            codigo: code,
+            nombre: orderName.value.trim(),
+            destino: orderDestino.value.trim(),
+            regalo: giftNoteCheck.checked,
+            nota: orderNota.value.trim(),
+            // Solo ids y cantidades: el servidor cobra con sus propios precios
+            items: cart.map((i) => ({ id: i.product.id, format: i.format, qty: i.qty }))
+          })
+        });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.init_point) throw new Error(data.error || 'No pudimos conectar con Mercado Pago.');
+        try { localStorage.setItem(MP_PENDING_KEY, code); } catch (_) { /* sin almacenamiento */ }
+        window.location.href = data.init_point;
+      } catch (err) {
+        setPayLoading(false);
+        const msg = err.name === 'AbortError' ? 'Mercado Pago está tardando en responder.' : err.message;
+        showToast(`${msg} Te abrimos WhatsApp para seguir con tu pedido.`);
+        openWhatsApp(buildOrderMessage(code));
+      }
+    }
+
+    const payResult = $('payResult');
+    const payResultIcon = $('payResultIcon');
+    const payResultTitle = $('payResultTitle');
+    const payResultText = $('payResultText');
+    const payResultRef = $('payResultRef');
+    const payResultClose = $('payResultClose');
+    let payResultKind = null;
+    let payResultCode = '';
+
+    function closePayResult() {
+      if (payResult.hidden) return;
+      payResult.hidden = true;
+      unlockScroll();
+      if (payResultKind === 'failure' && cart.length) openCartDrawer();
+    }
+
+    payResultClose.addEventListener('click', closePayResult);
+    payResult.addEventListener('click', (e) => { if (e.target === payResult) closePayResult(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePayResult(); });
+    $('payResultWhatsapp').addEventListener('click', () => {
+      openWhatsApp(`¡Hola, Legado de Salta! Les escribo por mi compra con Mercado Pago${payResultCode ? ` (pedido ${payResultCode})` : ''}.`);
+    });
+
+    // Al volver de Mercado Pago: ?pago=exito|pendiente|error&collection_status=...&external_reference=...
+    function handlePaymentReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const pago = params.get('pago');
+      const status = params.get('collection_status') || params.get('status');
+      if (!pago && !status) return;
+
+      let kind;
+      if (status === 'approved') kind = 'approved';
+      else if (status === 'pending' || status === 'in_process') kind = 'pending';
+      else if (status && status !== 'null') kind = 'failure';
+      else kind = pago === 'exito' ? 'approved' : pago === 'pendiente' ? 'pending' : 'failure';
+
+      let saved = '';
+      try { saved = localStorage.getItem(MP_PENDING_KEY) || ''; } catch (_) { /* sin almacenamiento */ }
+      payResultCode = params.get('external_reference') || saved;
+      const opId = params.get('payment_id') || params.get('collection_id') || '';
+      payResultKind = kind;
+
+      if (kind !== 'failure') {
+        cart = [];
+        saveCart();
+        renderCart();
+        try { localStorage.removeItem(MP_PENDING_KEY); } catch (_) { /* sin almacenamiento */ }
+      }
+
+      const textos = {
+        approved: ['✓', '¡Gracias por tu compra!', 'Tu pago fue aprobado. Te vamos a escribir para coordinar la entrega de tu pieza.'],
+        pending: ['…', 'Pago en proceso', 'Mercado Pago está procesando tu pago. Te avisamos apenas se acredite; tu pieza queda reservada.'],
+        failure: ['!', 'El pago no se completó', 'No se hizo ningún cobro. Tu bolsa sigue guardada para que lo intentes de nuevo o lo coordinemos por WhatsApp.']
+      }[kind];
+      payResultIcon.textContent = textos[0];
+      payResultIcon.className = 'pay-result-icon' + (kind === 'pending' ? ' is-pending' : kind === 'failure' ? ' is-failure' : '');
+      payResultTitle.textContent = textos[1];
+      payResultText.textContent = textos[2];
+      payResultClose.textContent = kind === 'failure' ? 'Volver a mi bolsa' : 'Volver a la tienda';
+      payResultRef.textContent = [payResultCode && `Pedido ${payResultCode}`, opId && opId !== 'null' && `Operación ${opId}`].filter(Boolean).join(' · ');
+
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+      payResult.hidden = false;
+      lockScroll();
+      setTimeout(() => payResultClose.focus({ preventScroll: true }), 60);
+    }
 
     // ==================== REGISTRO DE PEDIDOS (dashboard pedidos.html) ====================
     const LOCAL_ORDERS_KEY = 'legado-salta-pedidos';
@@ -4897,9 +5149,11 @@
     // ==================== INIT ====================
     loadCart();
     loadCustomer();
+    window.addEventListener('pageshow', (e) => { if (e.persisted) setPayLoading(false); });
     updateCarouselSlots('init');
     renderCatalog(false);
     renderCart();
+    handlePaymentReturn();
     setAutoplayUI();
     onScroll();
     // Arranca la presentación cuando terminó la entrada del hero
