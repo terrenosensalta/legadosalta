@@ -1,29 +1,128 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Profe Mariana</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #faf7f2;
-      color: #2b2420;
-      text-align: center;
-      padding: 24px;
-    }
-    h1 { font-size: 2.4rem; margin: 0 0 8px; }
-    p { margin: 0; color: #6b5f57; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foro de teoría de las organizaciones · Prof. Mariana Esther Flores</title>
+<meta name="description" content="Actividad de la microclase: ¿qué es una organización? Prof. Mariana Esther Flores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#111418;--mut:#646b73;--line:#e6e8eb;--soft:#f7f8f9;--g:#00a862;--gd:#007a47;--mist:#eef8f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{border-bottom:1px solid var(--line);padding:clamp(28px,4vw,52px) 0 clamp(22px,3vw,36px)}
+.prof{margin:0 0 12px;font-size:15px;color:var(--mut)}.prof b{color:var(--ink);font-weight:600}
+h1{font-size:clamp(32px,5vw,50px)}
+.intro{margin:12px 0 0;color:var(--mut);max-width:66ch;font-size:17px}
+.qs{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qs li{display:flex;gap:12px;align-items:baseline;font-weight:600;font-size:17px}
+.qs span{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px}
+section{padding:clamp(26px,4vw,44px) 0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:18px}
+.sh h2{font-size:clamp(24px,3vw,30px)}.sh p{margin:0;color:var(--mut);font-size:15px;max-width:60ch}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.art{aspect-ratio:4/3;background:var(--soft);position:relative}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cb{padding:14px 16px 16px;display:flex;align-items:center;gap:12px}
+.cb b{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mist);color:var(--gd);font:600 15px "Space Grotesk",sans-serif}
+.cb h3{font-size:20px}
+.key{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.5vw,36px);background:var(--mist)}
+.key small{display:block;font-size:14px;color:var(--gd);font-weight:600;margin-bottom:6px}
+.key h3{font-size:clamp(22px,3.2vw,32px);line-height:1.15}
+.key p{margin:12px 0 0;color:var(--mut);max-width:70ch}
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 16px 16px}
+.vote button{all:unset;cursor:pointer;text-align:center;min-height:44px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:500;padding:4px 6px;line-height:1.2;display:grid;place-items:center}
+.vote button:hover{border-color:var(--ink)}.vote button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.vote button[aria-pressed=true][data-v=si]{background:var(--g);border-color:var(--g);color:#fff}
+.vote button[aria-pressed=true][data-v=no]{background:#d9480f;border-color:#d9480f;color:#fff}
+.vote button[aria-pressed=true][data-v=dd]{background:#7c6cd6;border-color:#7c6cd6;color:#fff}
+form{display:flex;flex-direction:column;gap:10px;margin-top:20px;max-width:760px}
+label{font-weight:600;font-size:15px}
+input,textarea{font:16px/1.5 Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--g);outline-offset:1px}
+.btn{all:unset;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--g);color:#fff;font-weight:600;font-size:17px}
+.btn:hover{background:var(--gd)}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.btn[disabled]{opacity:.55;cursor:default}
+.msg{margin:0;font-size:15px;min-height:1.5em;color:var(--mut)}.msg.ok{color:var(--gd);font-weight:600}.msg.err{color:#d9480f}
+.count{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Profe Mariana</h1>
-    <p>Próximamente</p>
-  </main>
+<header class="top">
+  <div class="wrap">
+    <p class="prof">Prof. <b>Mariana Esther Flores</b> · Microclase: ¿qué es una organización?</p>
+    <h1>Foro de teoría de las organizaciones</h1>
+    <p class="intro">Miren el tablero: son entidades muy conocidas de nuestra sociedad. No hay respuestas tramposas: me interesa leer cómo aplican las ideas de la clase a lo que ven todos los días.</p>
+    <ol class="qs"><li><span>1</span>En el tablero: votá cuáles son organizaciones.</li><li><span>2</span>Respondé la pregunta clave y enviá tus respuestas.</li></ol>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="sh"><h2>El tablero</h2><p>Tocá una opción en cada imagen: ¿es una organización? <span class="count" id="cnt">(0 de 6)</span></p></div>
+    <ol class="board">
+      <li class="card"><div class="art"><img src="img/escuela.jpg" alt="Escuela pública con alumnos de guardapolvo entrando" width="960" height="717"></div><div class="cb"><b>1</b><h3>Escuela</h3></div><div class="vote" role="group" aria-label="Escuela: ¿es una organización?"><button type="button" data-e="escuela" data-v="si" aria-pressed="false">Es organización</button><button type="button" data-e="escuela" data-v="no" aria-pressed="false">No es</button><button type="button" data-e="escuela" data-v="dd" aria-pressed="false">Tengo dudas</button></div></li>
+      <li class="card"><div class="art"><img src="img/colectivo.jpg" alt="Personas esperando el colectivo en una parada" width="960" height="717"></div><div class="cb"><b>2</b><h3>Gente en la parada del colectivo</h3></div><div class="vote" role="group" aria-label="Gente en la parada del colectivo: ¿es una organización?"><button type="button" data-e="colectivo" data-v="si" aria-pressed="false">Es organización</button><button type="button" data-e="colectivo" data-v="no" aria-pressed="false">No es</button><button type="button" data-e="colectivo" data-v="dd" aria-pressed="false">Tengo dudas</button></div></li>
+      <li class="card"><div class="art"><img src="img/hospital.jpg" alt="Hospital público con ambulancia en la entrada" width="960" height="717"></div><div class="cb"><b>3</b><h3>Hospital público</h3></div><div class="vote" role="group" aria-label="Hospital público: ¿es una organización?"><button type="button" data-e="hospital" data-v="si" aria-pressed="false">Es organización</button><button type="button" data-e="hospital" data-v="no" aria-pressed="false">No es</button><button type="button" data-e="hospital" data-v="dd" aria-pressed="false">Tengo dudas</button></div></li>
+      <li class="card"><div class="art"><img src="img/super.jpg" alt="Supermercado de barrio con clientes saliendo" width="960" height="717" loading="lazy"></div><div class="cb"><b>4</b><h3>Supermercado</h3></div><div class="vote" role="group" aria-label="Supermercado: ¿es una organización?"><button type="button" data-e="super" data-v="si" aria-pressed="false">Es organización</button><button type="button" data-e="super" data-v="no" aria-pressed="false">No es</button><button type="button" data-e="super" data-v="dd" aria-pressed="false">Tengo dudas</button></div></li>
+      <li class="card"><div class="art"><img src="img/edificio.jpg" alt="Edificio cerrado con persianas bajas y un cartel viejo" width="960" height="717" loading="lazy"></div><div class="cb"><b>5</b><h3>Un edificio vacío</h3></div><div class="vote" role="group" aria-label="Un edificio vacío: ¿es una organización?"><button type="button" data-e="edificio" data-v="si" aria-pressed="false">Es organización</button><button type="button" data-e="edificio" data-v="no" aria-pressed="false">No es</button><button type="button" data-e="edificio" data-v="dd" aria-pressed="false">Tengo dudas</button></div></li>
+      <li class="card"><div class="art"><img src="img/club.jpg" alt="Club de barrio con chicos jugando al fútbol" width="960" height="717" loading="lazy"></div><div class="cb"><b>6</b><h3>Club de barrio</h3></div><div class="vote" role="group" aria-label="Club de barrio: ¿es una organización?"><button type="button" data-e="club" data-v="si" aria-pressed="false">Es organización</button><button type="button" data-e="club" data-v="no" aria-pressed="false">No es</button><button type="button" data-e="club" data-v="dd" aria-pressed="false">Tengo dudas</button></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="key">
+      <small>Pregunta clave</small>
+      <h3>Después de mirar el tablero: ¿qué hace que algo sea una organización y no solo un edificio o un grupo de personas?</h3>
+      <p>Da tu opinión con tus palabras. Apoyate en los 5 elementos clave: objetivos, personas, recursos, estructura y contexto.</p>
+      </div>
+    <form id="f" novalidate>
+      <label for="nom">Nombre y apellido</label>
+      <input id="nom" autocomplete="name" maxlength="120" required>
+      <label for="op">Tu opinión</label>
+      <textarea id="op" maxlength="3000" required placeholder="Para mí, algo es una organización cuando…"></textarea>
+      <button class="btn" type="submit" id="send">Enviar mis respuestas</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer><div class="wrap">¿Dudas o inquietudes? Escribilas junto con tu opinión y les contesto. — Prof. Mariana Esther Flores</div></footer>
+<script>
+{
+const WEBAPP_URL='https://script.google.com/macros/s/AKfycbwFGVd6ATlP5VmwWz29LR9mByqQETUs9YZ2in26Eb3daSshv6BXiMFez26qU6QSMj_JXQ/exec';
+const $=id=>document.getElementById(id);
+const IDS=['escuela','colectivo','hospital','super','edificio','club'];
+let votos={};
+try{votos=JSON.parse(localStorage.getItem('pm-votos2')||'{}')}catch(_){}
+const save=()=>{try{localStorage.setItem('pm-votos2',JSON.stringify(votos));localStorage.setItem('pm-nom',$('nom').value);localStorage.setItem('pm-op',$('op').value)}catch(_){}};
+try{$('nom').value=localStorage.getItem('pm-nom')||'';$('op').value=localStorage.getItem('pm-op')||''}catch(_){}
+function paint(){document.querySelectorAll('.vote button').forEach(b=>b.setAttribute('aria-pressed',votos[b.dataset.e]===b.dataset.v));$('cnt').textContent='('+IDS.filter(i=>votos[i]).length+' de 6)'}
+document.querySelector('.board').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;votos[b.dataset.e]=b.dataset.v;paint();save()});
+$('nom').addEventListener('input',save);$('op').addEventListener('input',save);
+const msg=(t,c)=>{$('msg').textContent=t;$('msg').className='msg '+(c||'')};
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nombre=$('nom').value.trim(),opinion=$('op').value.trim(),falta=IDS.filter(i=>!votos[i]).length;
+  if(falta){msg('Te falta votar en '+falta+(falta===1?' imagen del tablero.':' imágenes del tablero.'),'err');document.querySelector('.board').scrollIntoView({behavior:'smooth'});return}
+  if(!nombre){msg('Escribí tu nombre y apellido.','err');$('nom').focus();return}
+  if(opinion.length<10){msg('Escribí tu opinión (al menos una o dos oraciones).','err');$('op').focus();return}
+  if(!WEBAPP_URL){msg('El envío todavía no está habilitado. Probá más tarde.','err');return}
+  $('send').disabled=true;msg('Enviando…');
+  try{
+    await fetch(WEBAPP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nombre,opinion,votos})});
+    msg('¡Gracias! Tus respuestas se enviaron a la profesora.','ok');
+    $('op').value='';try{localStorage.removeItem('pm-op')}catch(_){}
+  }catch(_){msg('No se pudo enviar. Revisá tu conexión y probá de nuevo.','err')}
+  $('send').disabled=false;
+});
+paint();
+}
+</script>
 </body>
 </html>
